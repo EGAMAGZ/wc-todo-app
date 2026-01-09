@@ -20,12 +20,13 @@
  *  @class
  *  @public
  */
+
 export class TaskService {
   /**
    *  @type {URL}
    *  @property baseUrl
    */
-  baseUrl = new URL("http://127.0.0.1:8000/tasks");
+  baseUrl = new URL(`${import.meta.env.VITE_API_URL}/tasks`);
 
   /**
    * @async
@@ -35,7 +36,7 @@ export class TaskService {
     try {
       const response = await fetch(this.baseUrl);
       if (!response.ok) {
-        throw new Error("Error en el servidor, vuelve a intentarlode nuevo");
+        throw new Error("Error while retrieving");
       }
 
       const tasks = await response.json();
@@ -48,6 +49,39 @@ export class TaskService {
       return {
         success: false,
         data: [],
+        message: e.message,
+      };
+    }
+  }
+
+  /**
+   * @typedef {{ title: string; description?: string }} NewTask
+   *
+   * @param {NewTask} taskInfo
+   * @returns {Promise<ApiResponse<Task>>} task
+   * @async
+   */
+  async createTask(taskInfo) {
+    try {
+      const response = await fetch(this.baseUrl, {
+        method: "POST",
+        body: JSON.stringify(taskInfo),
+      });
+      if (!response.ok) {
+        throw new Error("Error while creating");
+      }
+
+      const task = await response.json();
+
+      return {
+        success: true,
+        data: task,
+        message: "Task created successfully",
+      };
+    } catch (e) {
+      return {
+        success: false,
+        data: null,
         message: e.message,
       };
     }

@@ -10,9 +10,9 @@ export class BaseElement extends HTMLElement {
      * @type {string}
      */
     customStyles; 
+
     constructor(){
         super();
-
         this.attachShadow({ mode: "open" });
     }
 
@@ -26,15 +26,14 @@ export class BaseElement extends HTMLElement {
 
             this.shadowRoot.appendChild(styleElement);
         }
-            console.log(this.customStyles);
-
         this.onInit();
     }
 
     /**
      * @abstract
+     * @async
     */
-    onInit(){
+    async onInit(){
 
     }
 
