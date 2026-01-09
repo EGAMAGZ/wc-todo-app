@@ -1,30 +1,55 @@
 import { TaskService } from "../service/task-service.js";
+import { BaseElement } from "./base-element.js";
 
 /**
  * @class
  * @extends {HTMLElement}
  */
-export class TaskList extends HTMLElement {
+export class TaskList extends BaseElement {
   /**
    * @type {TaskService}
+   * @property
+   * @private
    */
   #service = new TaskService();
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-  }
-
-  connectedCallback() {
-    this.render();
+  customStyles = `
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .header {
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+    #list {
+      background-color: #F5F2F2;
+      border-radius: 1em;
+      padding: 1em;
+    }
+    .alert-container {
+      display: flex;
+      justify-content: center;
+      align-items: center; 
+      height: 100%;
+      max-height: 800px;
+      & span {
+        font-weight: 600;
+        color: black;
+      }
+    }
+  `
+  onInit() {
     this.loadTasks();
   }
 
   /**
-   *
+   * @override
+   * @returns {string} HTML
    * */
   render() {
-    this.shadowRoot.innerHTML = `
+    return `
     <style>
       .container {
         display: flex;
@@ -54,11 +79,10 @@ export class TaskList extends HTMLElement {
     </style>
     <div class="container">
       <div>Search section</div>
-      <div>Input section</div>
+      <new-task-form></new-task-form>
       <div id="list">
       </div>
-    </div>
-    `;
+    </div>`;
   }
 
 

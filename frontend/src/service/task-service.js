@@ -44,7 +44,7 @@ export class TaskService {
         data: tasks,
         message: "Retrieved all tasks",
       };
-    } catch (_e) {
+    } catch (e) {
       return {
         success: false,
         data: [],
